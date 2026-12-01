@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://mmmlsuhjmvnj"]
+
+[ext_resource type="PackedScene" uid="uid://cfa0usft2jmuk" path="res://import/tests_assets/Untitled.fbx" id="1_bielw"]
+[ext_resource type="AnimationLibrary" uid="uid://cfb5j4uo10mit" path="res://features/3d_character/character_3d_animations.res" id="2_o5kim"]
+
+[node name="Untitled" unique_id=2002731585 instance=ExtResource("1_bielw")]
+
+[node name="Skeleton3D" parent="Rig_Medium" parent_id_path=PackedInt32Array(1439360789) index="0" unique_id=2036187066]
+bones/1/position = Vector3(-2.3665827e-30, 0.39206383, 0)
+bones/1/rotation = Quaternion(-1.1112795e-10, 0.043157753, 2.5724098e-09, 0.99906826)
+bones/2/position = Vector3(-1.6043568e-28, 0.1919775, 0)
+bones/2/rotation = Quaternion(5.349887e-15, 1.7749368e-30, -2.4980015e-16, 1)
+bones/3/position = Vector3(-8.199358e-29, 0.37498796, 4.4409776e-15)
+bones/3/rotation = Quaternion(6.938894e-18, -7.888609e-31, -2.220446e-16, 1)
+bones/4/position = Vector3(0.21200734, 0.13413203, 8.330719e-08)
+bones/4/rotation = Quaternion(-0.5599063, -0.06088023, -0.64397454, 0.5177793)
+bones/4/scale = Vector3(0.99999994, 1.0000001, 1)
+bones/5/position = Vector3(-1.6164599e-09, 0.24189739, 1.6521964e-09)
+bones/5/rotation = Quaternion(-6.429914e-09, -2.7862942e-08, -0.49471927, 0.8690529)
+bones/5/scale = Vector3(1.0000002, 1.0000001, 1)
+bones/7/position = Vector3(-7.142927e-09, 0.07382571, 2.220446e-16)
+bones/7/rotation = Quaternion(-0.32106525, -0.32531863, 0.1457259, 0.8774103)
+bones/8/position = Vector3(6.880967e-09, 0.096125074, -0.05750008)
+bones/8/rotation = Quaternion(-1.9392813e-08, 2.2754048e-08, -0.7071068, 0.7071067)
+bones/8/scale = Vector3(1, 1, 1)
+bones/9/position = Vector3(-0.21200736, 0.13413203, 8.889513e-08)
+bones/9/rotation = Quaternion(-0.61824405, 0.080728695, 0.61801153, 0.47887266)
+bones/9/scale = Vector3(0.99999994, 1.0000001, 1)
+bones/10/position = Vector3(1.6164599e-09, 0.24189739, 1.6521964e-09)
+bones/10/rotation = Quaternion(-1.3064826e-08, 5.6614173e-08, 0.51793927, 0.85541743)
+bones/10/scale = Vector3(1.0000002, 1.0000001, 1)
+bones/12/position = Vector3(7.142927e-09, 0.07382571, 2.220446e-16)
+bones/12/rotation = Quaternion(-0.3192913, 0.30052418, -0.22734983, 0.86951154)
+bones/13/position = Vector3(1.2813075e-08, 0.096125126, -0.057500053)
+bones/13/rotation = Quaternion(-8.85612e-09, -1.2217319e-08, 0.7071068, 0.7071067)
+bones/13/scale = Vector3(1, 1, 1)
+bones/14/position = Vector3(-8.839448e-29, 0.26879662, 7.1054274e-15)
+bones/14/rotation = Quaternion(-5.8065386e-11, -0.031341746, -1.8801252e-09, 0.99950874)
+bones/15/position = Vector3(0.17094505, 0.11358729, 1.1826271e-08)
+bones/15/rotation = Quaternion(0.9937152, 0.083714545, 0.07350382, 0.010918883)
+bones/15/scale = Vector3(1, 1, 1.0000004)
+bones/16/position = Vector3(-1.0547119e-15, 0.22707744, -1.3813025e-09)
+bones/16/rotation = Quaternion(0.19560306, 6.306379e-08, -1.335173e-07, 0.9806832)
+bones/16/scale = Vector3(1, 1, 0.99999976)
+bones/17/position = Vector3(-1.4901167e-08, 0.14943705, 3.101455e-09)
+bones/17/rotation = Quaternion(-0.5175643, -0.20949675, 0.04365496, 0.82845193)
+bones/17/scale = Vector3(1, 1.0000002, 1.0000001)
+bones/18/position = Vector3(1.490116e-08, 0.16565004, 2.0117737e-08)
+bones/18/rotation = Quaternion(0.00011186125, 0.9202578, -0.39131278, -2.5137775e-05)
+bones/18/scale = Vector3(1, 0.9999999, 1)
+bones/19/position = Vector3(-0.17094505, 0.11358729, 1.7414205e-08)
+bones/19/rotation = Quaternion(0.9973222, -0.029457362, 0.031529274, 0.05904857)
+bones/19/scale = Vector3(1, 1, 1.0000004)
+bones/20/position = Vector3(1.0547119e-15, 0.22707744, -1.3813025e-09)
+bones/20/rotation = Quaternion(0.27400863, -6.330823e-08, 1.8998514e-07, 0.96172726)
+bones/20/scale = Vector3(1, 1, 0.99999976)
+bones/21/position = Vector3(1.4901167e-08, 0.14943705, 3.101455e-09)
+bones/21/rotation = Quaternion(-0.55903965, 0.11451283, -0.008627574, 0.8211499)
+bones/21/scale = Vector3(1, 1.0000002, 1.0000001)
+bones/22/position = Vector3(-1.490116e-08, 0.16565004, 2.0117737e-08)
+bones/22/rotation = Quaternion(-8.93078e-05, 0.9202216, -0.3913979, 2.0186915e-05)
+bones/22/scale = Vector3(1, 0.9999999, 1)
+
+[node name="Empty" parent="Rig_Medium/Skeleton3D" index="0" unique_id=1182537664]
+transform = Transform3D(0.9997204, -1.4014343e-09, 0.023646597, 3.597882e-10, 1, 4.4054858e-08, -0.023646597, -4.403403e-08, 0.9997204, -4.3038533e-09, 1.2278259, -5.3669957e-08)
+bone_idx = 14
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1" unique_id=1799954567]
+libraries/character_3d_animations = ExtResource("2_o5kim")

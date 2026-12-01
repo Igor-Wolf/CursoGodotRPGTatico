@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dbwxha05nl5bt"]
+
+[ext_resource type="Script" uid="uid://2yxoq66b4nsj" path="res://examples/grids/3d_grid_basic/3d_grid_basic.gd" id="1_8wogg"]
+[ext_resource type="Material" uid="uid://byriofbtoqlnn" path="res://examples/grids/3d_grid_basic/grid_basic.tres" id="1_twur1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_frvqy"]
+size = Vector3(20, 0.1, 20)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1iice"]
+size = Vector2(20, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1iice"]
+size = Vector3(20, 0.1, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frvqy"]
+albedo_color = Color(0.03137255, 0.2901961, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1iice"]
+material = SubResource("StandardMaterial3D_frvqy")
+
+[node name="3dGridBasic" type="MeshInstance3D" unique_id=1289507745]
+material_override = ExtResource("1_twur1")
+mesh = SubResource("BoxMesh_frvqy")
+script = ExtResource("1_8wogg")
+
+[node name="camera" type="Camera3D" parent="." unique_id=1144854259]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.6397005, 0.7686243, 0, -0.7686243, 0.6397005, 0, 4.102704, 6.941247)
+current = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1569548865]
+mesh = SubResource("PlaneMesh_1iice")
+
+[node name="collision" type="Area3D" parent="." unique_id=423769597]
+unique_name_in_owner = true
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collision" unique_id=1463235829]
+shape = SubResource("BoxShape3D_1iice")
+
+[node name="cube" type="MeshInstance3D" parent="." unique_id=1170480418]
+unique_name_in_owner = true
+mesh = SubResource("BoxMesh_1iice")

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bharhfwoybsxt"]
+
+[ext_resource type="PackedScene" uid="uid://bedrg3p5pcxf5" path="res://import/KayKit_Dungeon_Pack_1.1_FREE/KayKit_Dungeon_Pack_1.1_FREE/Assets/fbx/floor_tile_small.fbx" id="1_58gy2"]
+[ext_resource type="PackedScene" uid="uid://dwtebgrwoupfr" path="res://import/KayKit_Dungeon_Pack_1.1_FREE/KayKit_Dungeon_Pack_1.1_FREE/Assets/fbx/floor_foundation_allsides.fbx" id="2_5yjdt"]
+[ext_resource type="PackedScene" uid="uid://bofk7wv72l2ll" path="res://import/KayKit_Dungeon_Pack_1.1_FREE/KayKit_Dungeon_Pack_1.1_FREE/Assets/fbx/floor_dirt_small_A.fbx" id="3_i1435"]
+
+[node name="ExampleMesh" type="Node3D" unique_id=340965068]
+
+[node name="floor_tile_small" parent="." unique_id=285191413 instance=ExtResource("1_58gy2")]
+
+[node name="floor_foundation_allsides" parent="." unique_id=483804422 instance=ExtResource("2_5yjdt")]
+
+[node name="floor_dirt_small_A" parent="." unique_id=980564275 instance=ExtResource("3_i1435")]

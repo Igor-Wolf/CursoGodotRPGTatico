@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dbbhikdg7xplr"]
+
+[ext_resource type="Material" uid="uid://dfp071f3jktha" path="res://features/mission_grid/grid_data.tres" id="1_ymkr8"]
+[ext_resource type="Script" uid="uid://lykm3dxyg4yk" path="res://examples/grids/3d_grid_data_shaders/3d_grid_ds.gd" id="2_ymkr8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_frvqy"]
+size = Vector3(20, 0.1, 20)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1iice"]
+size = Vector2(20, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1iice"]
+size = Vector3(20, 0.1, 20)
+
+[node name="3dGridBasic" type="MeshInstance3D" unique_id=1289507745]
+material_override = ExtResource("1_ymkr8")
+mesh = SubResource("BoxMesh_frvqy")
+script = ExtResource("2_ymkr8")
+channel_colors = Array[Color]([Color(1, 1, 1, 1), Color(1, 0.31262568, 0.24499723, 1), Color(0.13662013, 0.3720341, 1, 1), Color(0.5377862, 1, 0.50600433, 1)])
+
+[node name="camera" type="Camera3D" parent="." unique_id=1144854259]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.6397005, 0.7686243, 0, -0.7686243, 0.6397005, 0, 5.7787037, 10.7728615)
+current = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1569548865]
+mesh = SubResource("PlaneMesh_1iice")
+
+[node name="collision" type="Area3D" parent="." unique_id=423769597]
+unique_name_in_owner = true
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collision" unique_id=1463235829]
+shape = SubResource("BoxShape3D_1iice")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1164947969]
+
+[node name="debug_rect" type="TextureRect" parent="CanvasLayer" unique_id=1262426423]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+expand_mode = 4

@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dfp071f3jktha"]
+
+[ext_resource type="Shader" uid="uid://bpd3tk3qyekh6" path="res://features/mission_grid/grid_data.gdshader" id="1_y6eig"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_y6eig")
+shader_parameter/grid_color = Color(1, 1, 1, 1)
+shader_parameter/grid_alpha = 0.4
+shader_parameter/grid_size = 1.0

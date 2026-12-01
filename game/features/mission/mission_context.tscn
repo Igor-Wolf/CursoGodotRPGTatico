@@ -1,9 +1,18 @@
 [gd_scene format=3 uid="uid://b3c3qngnvusup"]
 
 [ext_resource type="Script" uid="uid://c81jdl2flijma" path="res://features/mission/mission_context.gd" id="1_fauyv"]
+[ext_resource type="PackedScene" uid="uid://bglvbcxkltg6q" path="res://features/mission_grid/tile_type_library.tscn" id="2_46wc5"]
+[ext_resource type="Material" uid="uid://dfp071f3jktha" path="res://features/mission_grid/grid_data.tres" id="3_83tq5"]
+[ext_resource type="Script" uid="uid://d1j4c08p65wsu" path="res://features/mission_grid/grid_visualizer.gd" id="4_v6fu8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1iice"]
 
 [node name="MissionContext" type="Node3D" unique_id=1768694808]
 script = ExtResource("1_fauyv")
+
+[node name="camera" type="Camera3D" parent="." unique_id=1079233364]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.90063983, 0.43456638, 0, -0.43456638, 0.90063983, 0, 1.4625165, 0)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1376528218]
 
@@ -16,3 +25,13 @@ offset_bottom = 195.0
 [node name="Label" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=2010561208]
 layout_mode = 2
 text = "Mission Context"
+
+[node name="tile_type_library" parent="." unique_id=939323040 instance=ExtResource("2_46wc5")]
+unique_name_in_owner = true
+
+[node name="grid_viz" type="MeshInstance3D" parent="." unique_id=226569350]
+unique_name_in_owner = true
+material_override = ExtResource("3_83tq5")
+mesh = SubResource("BoxMesh_1iice")
+script = ExtResource("4_v6fu8")
+metadata/_custom_type_script = "uid://d1j4c08p65wsu"

@@ -1,0 +1,124 @@
+class_name GridVisualizer extends MeshInstance3D
+
+signal address_hovered(address: Vector2i)
+signal address_clicked(address: Vector2i)
+
+const RAYCAST_LENGTH: float = 1000
+const GRID_COLISION_MASK: int = 1 << 3 #8
+const NON_TILE: Vector2i= Vector2i.MIN
+
+
+@export var cell_size : int = 1
+@export var map_size: Vector2i = Vector2i(20,20)
+@export var map_origin : Vector2i = Vector2i(-10,-10)
+@export var channel_colors: Array[Color]
+
+var _data_image: Image
+var _data_texture: ImageTexture
+var _shader_material: ShaderMaterial
+var _channels: Array[Array]
+var _dirty_cells: Dictionary[int, bool]		
+
+var _camera: Camera3D
+
+func bind_services(camera: Camera3D) -> void:
+	_camera = camera
+
+func setup() -> void:
+	#Create mesh
+	var box_mesh: BoxMesh = BoxMesh.new()
+	box_mesh.size = Vector3(map_size.x, 0.1, map_size.y)
+	mesh = box_mesh
+	
+	# Create Colision
+	var collision : Area3D = Area3D.new()
+	var shape : CollisionShape3D = CollisionShape3D.new()
+	var box_shape: BoxShape3D = BoxShape3D.new()
+	box_shape.size = box_mesh.size
+	shape.shape = box_shape	
+	collision.add_child(shape)
+	add_child(collision)
+	collision.collision_layer = GRID_COLISION_MASK
+		
+	_data_image = Image.create_empty(map_size.x, map_size.y, false, Image.FORMAT_RGBA8)
+	_data_texture = ImageTexture.create_from_image(_data_image)
+	
+	_channels = []
+	for index in range(channel_colors.size()):
+		var arr: Array[bool] = []
+		arr.resize(map_size.x * map_size.y)
+		_channels.append(arr)
+	
+	_shader_material = material_override as ShaderMaterial
+	_shader_material.set_shader_parameter("color_data_map", _data_texture)
+	_shader_material.set_shader_parameter("map_size", map_size)
+	_shader_material.set_shader_parameter("cell_size", cell_size)
+	
+	update_highlights()
+	
+	
+## Clears a specific channel based on integer
+func clear_channel(channel_index: int) -> void:
+	for index: int in range(map_size.x * map_size.y):
+		if _channels[channel_index][index]:
+			_dirty_cells.set(index, true)
+	_channels[channel_index].fill(false)
+	
+## Clears all channels
+func clear_channels() -> void:
+	for i : int in range(_channels.size()):
+		clear_channel(i)
+	
+## Sets highlights on a channel for a given range of addresses
+func set_highlight(channel_index: int, addresses: Array[Vector2i], on: bool = true) -> void:
+	for address: Vector2i in addresses:
+		if GridUtils.is_legal_address(address, map_size, map_origin ):
+			var index: int = GridUtils.address_to_index(address, map_size, map_origin)
+			if _channels[channel_index][index] != on:
+				_channels[channel_index][index] = on
+				_dirty_cells.set(index, true)
+			
+			
+## Rerenders with all current channesl
+func update_highlights() -> void:
+	
+	if _dirty_cells.is_empty():
+		return
+	for index: int in _dirty_cells:
+		var colour: Color = Color.TRANSPARENT
+		for channel_index: int in range(_channels.size()):
+			if _channels[channel_index][index]:
+				colour = channel_colors[channel_index]
+				break
+		_set_cell_color(GridUtils.index_to_address(index, map_size, map_origin), colour)
+	_data_texture.update(_data_image)
+	_dirty_cells.clear()
+		
+		
+func _set_cell_color(address:Vector2i, color: Color) -> void:
+	var tex_x:int = address.x + int(map_size.x / 2.0)
+	var tex_y: int = address.y + int(map_size.y / 2.0)
+	
+	if tex_x >= 0 and tex_x < map_size.x and tex_y >= 0 and tex_y < map_size.y:
+		_data_image.set_pixel(tex_x, tex_y, color)
+	
+func _get_touched_tile() -> Vector2i:
+	var space_state = get_world_3d().direct_space_state
+	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
+	
+	var origin : Vector3 = _camera.project_ray_origin(mouse_pos)
+	var end : Vector3 = origin + _camera.project_ray_normal(mouse_pos) * RAYCAST_LENGTH
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(origin , end)
+	query.collision_mask = GRID_COLISION_MASK
+	query.collide_with_areas = true
+	
+	var result: Dictionary = space_state.intersect_ray(query)
+	if result.has("position"):
+		var position: Vector3 = result["position"]
+		var address = GridUtils.position_to_address(position)
+		return address
+	return NON_TILE	
+		
+		
+	
+	

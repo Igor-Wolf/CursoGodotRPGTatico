@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://de57n4ivnolcw"]
+
+[ext_resource type="Script" uid="uid://bdts8kyarwnh1" path="res://examples/grids/2d_grid/2d_grid.gd" id="1_faky2"]
+[ext_resource type="PackedScene" uid="uid://b60gssjelc44k" path="res://examples/grids/2d_grid/example_sprite.tscn" id="2_mgwx6"]
+
+[node name="2dGrid" type="Node2D" unique_id=1840338520]
+script = ExtResource("1_faky2")
+example_sprite = ExtResource("2_mgwx6")

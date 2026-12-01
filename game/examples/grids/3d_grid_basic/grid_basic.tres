@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://byriofbtoqlnn"]
+
+[ext_resource type="Shader" uid="uid://1j2vk81utfca" path="res://examples/grids/3d_grid_basic/grid_basic.gdshader" id="1_0r7eo"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0r7eo")
+shader_parameter/grid_color = Color(1, 1, 1, 1)
+shader_parameter/grid_alpha = 0.4
+shader_parameter/grid_size = 1.0

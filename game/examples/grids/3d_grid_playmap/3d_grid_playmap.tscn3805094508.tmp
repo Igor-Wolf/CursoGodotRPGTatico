@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dhxleo2aytelm"]
+
+[ext_resource type="Material" uid="uid://dfp071f3jktha" path="res://examples/grids/3d_grid_data_shaders/grid_data.tres" id="1_5wwsp"]
+[ext_resource type="Script" uid="uid://b2b07ltij8hfp" path="res://examples/grids/3d_grid_playmap/3d_grid_playmap.gd" id="2_xwi0v"]
+[ext_resource type="MeshLibrary" uid="uid://dkk7n455ll6au" path="res://examples/grids/3d_grid_playmap/example_grid_mesh_lib.tres" id="3_2uqjr"]
+[ext_resource type="Script" uid="uid://bjsfymhkr1w6k" path="res://examples/grids/3d_grid_playmap/tile_type_library.gd" id="4_kgchu"]
+[ext_resource type="Script" uid="uid://bctpvyfs2d7y7" path="res://examples/grids/3d_grid_playmap/tile_type_entry.gd" id="5_c7v8f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_frvqy"]
+size = Vector3(20, 0.1, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1iice"]
+size = Vector3(20, 0.1, 20)
+
+[sub_resource type="Resource" id="Resource_80nrn"]
+script = ExtResource("5_c7v8f")
+metadata/_custom_type_script = "uid://bctpvyfs2d7y7"
+
+[sub_resource type="Resource" id="Resource_c7v8f"]
+script = ExtResource("5_c7v8f")
+metadata/_custom_type_script = "uid://bctpvyfs2d7y7"
+
+[sub_resource type="Resource" id="Resource_kgchu"]
+script = ExtResource("5_c7v8f")
+passable = true
+metadata/_custom_type_script = "uid://bctpvyfs2d7y7"
+
+[node name="3dGridPlaymap" type="MeshInstance3D" unique_id=1289507745]
+material_override = ExtResource("1_5wwsp")
+mesh = SubResource("BoxMesh_frvqy")
+script = ExtResource("2_xwi0v")
+channel_colors = Array[Color]([Color(0.5372549, 1, 0.5058824, 0), Color(1, 1, 1, 1), Color(1, 0.31262568, 0.24499723, 1), Color(0.13662013, 0.3720341, 1, 1)])
+
+[node name="camera" type="Camera3D" parent="." unique_id=1144854259]
+unique_name_in_owner = true
+transform = Transform3D(0.9998582, -0.014338214, 0.008832309, 0, 0.52447605, 0.8514252, -0.016840251, -0.8513045, 0.5244017, -0.29646873, 5.7787037, 6.9341164)
+current = true
+
+[node name="collision" type="Area3D" parent="." unique_id=423769597]
+unique_name_in_owner = true
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="collision" unique_id=1463235829]
+shape = SubResource("BoxShape3D_1iice")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1164947969]
+
+[node name="debug_rect" type="TextureRect" parent="CanvasLayer" unique_id=1262426423]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+expand_mode = 4
+
+[node name="gridmap" type="GridMap" parent="." unique_id=838991229]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh_library = ExtResource("3_2uqjr")
+cell_size = Vector3(1, 1, 1)
+cell_scale = 50.0
+data = {
+"cells": PackedInt32Array(65533, 0, 786432, 65534, 0, 786432, 65535, 0, 786432, 0, 0, 786432, 1, 0, 786432, 1, 1, 786432, 0, 1, 786432, 65535, 1, 786432, 65534, 1, 786432, 65533, 1, 786432, 65532, 65535, 786434, 65533, 65535, 786434, 65534, 65535, 786434, 65535, 65535, 786434, 0, 65535, 786432, 1, 65535, 786432, 65532, 1, 786433, 65532, 0, 786433, 65531, 0, 786433, 65531, 65535, 786433, 65531, 65534, 786433, 65531, 65533, 786433, 65531, 65532, 786433, 65531, 65531, 786433, 65533, 2, 786432, 65534, 2, 786432, 65535, 2, 786432, 0, 2, 786432, 0, 3, 786432, 1, 3, 786432, 1, 2, 786432, 65535, 3, 786432, 65534, 3, 786432, 65533, 3, 786432, 65533, 4, 786432, 65534, 4, 786432, 65535, 4, 786432, 0, 4, 786432, 1, 4, 786432, 2, 4, 786432, 2, 5, 786432, 1, 5, 786432, 0, 5, 786432, 65535, 5, 786432, 65534, 5, 786432, 65533, 5, 786432, 65533, 6, 786432, 65534, 6, 786432, 65535, 6, 786432, 0, 6, 786432, 1, 6, 786432, 2, 6, 786432, 2, 3, 786434, 2, 2, 786434, 2, 1, 786434, 2, 0, 786434, 2, 65535, 786434, 2, 65534, 786434, 1, 65534, 786432, 0, 65534, 786432, 65535, 65534, 786434, 65534, 65534, 786434, 65533, 65534, 786434, 65532, 65534, 786434, 65531, 65530, 786433, 65532, 65530, 786433, 65533, 65530, 786433, 65534, 65530, 786433, 65535, 65530, 786433, 0, 65530, 786433, 1, 65530, 786433, 2, 65530, 786433, 3, 65530, 786433, 3, 65531, 786433, 3, 65532, 786433, 3, 65533, 786433, 3, 65534, 786433, 3, 65535, 786433, 3, 0, 786433, 3, 1, 786433, 3, 2, 786433, 3, 3, 786433, 3, 4, 786433, 3, 5, 786433, 3, 6, 786433, 65532, 2, 786433, 65532, 3, 786433, 65532, 4, 786433, 65532, 5, 786433, 65532, 6, 786433, 1, 65533, 786432, 0, 65533, 786432, 0, 65532, 786432, 0, 65531, 786434, 1, 65531, 786432, 1, 65532, 786432, 65532, 65533, 786434, 65532, 65532, 786434, 65532, 65531, 786434, 65533, 65531, 786434, 65534, 65531, 786434, 65535, 65531, 786434, 65535, 65532, 786434, 65535, 65533, 786434, 65534, 65533, 786434, 65533, 65533, 786434, 65533, 65532, 786434, 65534, 65532, 786434, 2, 65533, 786434, 2, 65532, 786434, 2, 65531, 786434)
+}
+
+[node name="tile_lib" type="Node" parent="." unique_id=1538287345]
+unique_name_in_owner = true
+script = ExtResource("4_kgchu")
+tiles = Dictionary[String, ExtResource("5_c7v8f")]({
+"floor_dirt_small_A": SubResource("Resource_80nrn"),
+"floor_foundation_allsides": SubResource("Resource_c7v8f"),
+"floor_tile_small": SubResource("Resource_kgchu")
+})
+metadata/_custom_type_script = "uid://bjsfymhkr1w6k"
