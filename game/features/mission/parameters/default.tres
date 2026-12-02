@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="MissionsParameters" format=3 uid="uid://mi04m7qb4t85"]
 
 [ext_resource type="Script" uid="uid://dbw27qerwor3k" path="res://features/mission/mission_parameters.gd" id="1_4qsjg"]
+[ext_resource type="PackedScene" uid="uid://bwv3bmtw026r4" path="res://features/mission/mission_map/map_dungeon.tscn" id="1_aasas"]
+[ext_resource type="PackedScene" uid="uid://dwfffbmrw8ejj" path="res://features/mission/mission_map/map_dungeon2.tscn" id="2_gl385"]
 
 [resource]
 script = ExtResource("1_4qsjg")
 possibleNames = Array[String](["Kiss frog", "Marry dragon", "Eat lunch", "Defeat the green knight", "Do stuff"])
 possibleDescriptions = Array[String](["Do this task!", "Are you tough enough?", "Big difficult tough thing"])
 possibleLocations = Array[Vector3]([Vector3(1.2, 1, -5), Vector3(7.8, 1.5, -6.6), Vector3(-1.8, 0, -0.35), Vector3(7, 1, -1.5), Vector3(4.56, 1, -5.2)])
+possibleMaps = Array[PackedScene]([ExtResource("1_aasas"), ExtResource("2_gl385")])
 metadata/_custom_type_script = "uid://dbw27qerwor3k"

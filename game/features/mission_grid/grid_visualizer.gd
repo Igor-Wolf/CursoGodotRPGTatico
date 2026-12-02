@@ -9,8 +9,6 @@ const NON_TILE: Vector2i= Vector2i.MIN
 
 
 @export var cell_size : int = 1
-@export var map_size: Vector2i = Vector2i(20,20)
-@export var map_origin : Vector2i = Vector2i(-10,-10)
 @export var channel_colors: Array[Color]
 
 var _data_image: Image
@@ -20,9 +18,19 @@ var _channels: Array[Array]
 var _dirty_cells: Dictionary[int, bool]		
 
 var _camera: Camera3D
+var _map: MissionMap
+var _tile_type_library: TileTypeLibrary
 
-func bind_services(camera: Camera3D) -> void:
+var map_size: Vector2i:
+	get: return _map.size
+	
+var map_origin: Vector2i:
+	get: return _map.origin
+	
+func bind_dependencies(camera: Camera3D, map: MissionMap, tile_type_library: TileTypeLibrary) -> void:
 	_camera = camera
+	_map = map
+	_tile_type_library = tile_type_library
 
 func setup() -> void:
 	#Create mesh
@@ -40,6 +48,10 @@ func setup() -> void:
 	add_child(collision)
 	collision.collision_layer = GRID_COLISION_MASK
 		
+	# Offset
+	@warning_ignore("integer_division")
+	position = Vector3(map_origin.x + map_size.x / 2.0, 0.5, map_origin.y + map_size.y / 2.0)
+	
 	_data_image = Image.create_empty(map_size.x, map_size.y, false, Image.FORMAT_RGBA8)
 	_data_texture = ImageTexture.create_from_image(_data_image)
 	
@@ -53,6 +65,7 @@ func setup() -> void:
 	_shader_material.set_shader_parameter("color_data_map", _data_texture)
 	_shader_material.set_shader_parameter("map_size", map_size)
 	_shader_material.set_shader_parameter("cell_size", cell_size)
+	_shader_material.set_shader_parameter("map_origin", map_origin)
 	
 	update_highlights()
 	
@@ -96,11 +109,11 @@ func update_highlights() -> void:
 		
 		
 func _set_cell_color(address:Vector2i, color: Color) -> void:
-	var tex_x:int = address.x + int(map_size.x / 2.0)
-	var tex_y: int = address.y + int(map_size.y / 2.0)
+	var tex : Vector2i = address - map_origin
 	
-	if tex_x >= 0 and tex_x < map_size.x and tex_y >= 0 and tex_y < map_size.y:
-		_data_image.set_pixel(tex_x, tex_y, color)
+	
+	if tex.x >= 0 and tex.x < map_size.x and tex.y >= 0 and tex.y < map_size.y:
+		_data_image.set_pixel(tex.x, tex.y, color)
 	
 func _get_touched_tile() -> Vector2i:
 	var space_state = get_world_3d().direct_space_state
@@ -114,11 +127,25 @@ func _get_touched_tile() -> Vector2i:
 	
 	var result: Dictionary = space_state.intersect_ray(query)
 	if result.has("position"):
-		var position: Vector3 = result["position"]
-		var address = GridUtils.position_to_address(position)
+		var pos: Vector3 = result["position"]
+		var address = GridUtils.position_to_address(pos)
 		return address
 	return NON_TILE	
 		
 		
+
+func render_passability() -> void:
+	
+	for i: int in range(map_size.x * map_size.y):
+		var address : Vector2i= GridUtils.index_to_address(i , map_size, map_origin)
+		var tile_type_index: int = _map.gridmap.get_cell_item(Vector3i(address.x, 0, address.y))
+		
+		var channel = 0
+		if tile_type_index >= 0:			
+			var tile_tipe_name: String = _map.gridmap.mesh_library.get_item_name(tile_type_index)
+			var passable: bool = _tile_type_library.get_tile_data(tile_tipe_name).passable
+			channel = 1 if passable else 2
+		set_highlight(channel,[address], true)
+	update_highlights()	
 	
 	

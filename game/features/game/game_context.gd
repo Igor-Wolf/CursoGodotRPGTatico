@@ -73,7 +73,8 @@ func mount_mission() -> void:
 	if not context:
 		printerr("No mission context found")
 		return
-		
+	
+	context.mission = _game_state.current_mission
 	add_child(context)
 	context.build()
 	context.bind_dependences()
