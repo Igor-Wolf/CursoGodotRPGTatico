@@ -5,7 +5,7 @@
 
 [node name="MapDungeon2" type="Node3D" unique_id=1405524735]
 script = ExtResource("1_ch4gm")
-size = Vector2i(30, 30)
+size = Vector2i(30, 20)
 
 [node name="gridmap" type="GridMap" parent="." unique_id=347666760]
 unique_name_in_owner = true

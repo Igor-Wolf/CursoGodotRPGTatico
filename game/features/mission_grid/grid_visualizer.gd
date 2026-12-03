@@ -7,6 +7,10 @@ const RAYCAST_LENGTH: float = 1000
 const GRID_COLISION_MASK: int = 1 << 3 #8
 const NON_TILE: Vector2i= Vector2i.MIN
 
+const TRANSPARENT_IDX :int = 4 #PALETA DO grid viz
+const HOVER_IDX : int = 0
+
+
 
 @export var cell_size : int = 1
 @export var channel_colors: Array[Color]
@@ -16,6 +20,7 @@ var _data_texture: ImageTexture
 var _shader_material: ShaderMaterial
 var _channels: Array[Array]
 var _dirty_cells: Dictionary[int, bool]		
+var _current_hovered_cell: Vector2i = NON_TILE
 
 var _camera: Camera3D
 var _map: MissionMap
@@ -140,12 +145,22 @@ func render_passability() -> void:
 		var address : Vector2i= GridUtils.index_to_address(i , map_size, map_origin)
 		var tile_type_index: int = _map.gridmap.get_cell_item(Vector3i(address.x, 0, address.y))
 		
-		var channel = 0
+		var channel: int = TRANSPARENT_IDX
 		if tile_type_index >= 0:			
 			var tile_tipe_name: String = _map.gridmap.mesh_library.get_item_name(tile_type_index)
 			var passable: bool = _tile_type_library.get_tile_data(tile_tipe_name).passable
-			channel = 1 if passable else 2
+			channel = 2 if passable else 1
 		set_highlight(channel,[address], true)
 	update_highlights()	
 	
+	
+func handle_hovered(address: Vector2i) -> void:
+	set_highlight(HOVER_IDX, [_current_hovered_cell], false)
+	_current_hovered_cell = address
+	set_highlight(HOVER_IDX, [address], true)
+	update_highlights()	
+
+
+	
+
 	

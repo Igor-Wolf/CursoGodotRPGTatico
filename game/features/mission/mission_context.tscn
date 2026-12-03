@@ -10,10 +10,6 @@
 [node name="MissionContext" type="Node3D" unique_id=1768694808]
 script = ExtResource("1_fauyv")
 
-[node name="camera" type="Camera3D" parent="." unique_id=1079233364]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 10, 15, 30)
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1376528218]
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=68789032]
@@ -34,5 +30,5 @@ unique_name_in_owner = true
 material_override = ExtResource("3_83tq5")
 mesh = SubResource("PlaceholderMesh_ch4gm")
 script = ExtResource("4_v6fu8")
-channel_colors = Array[Color]([Color(0, 0, 0, 0), Color(1, 1, 1, 1), Color(1, 0.36778843, 0.3002166, 1), Color(0.19236407, 0.42222854, 1, 1), Color(0.36526385, 0.99999994, 0.33595186, 1)])
+channel_colors = Array[Color]([Color(1, 1, 1, 1), Color(1, 0.36778843, 0.3002166, 1), Color(0.19236407, 0.42222854, 1, 1), Color(0.36526385, 0.99999994, 0.33595186, 1), Color(0, 0, 0, 0)])
 metadata/_custom_type_script = "uid://d1j4c08p65wsu"
